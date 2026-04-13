@@ -1,0 +1,297 @@
+:root {
+  --score-high: #10b981;
+  --score-mid: #f59e0b;
+  --score-low: #ef4444;
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
+  --surface: #f8fafc;
+  --surface-border: #e2e8f0;
+  --text-muted: #64748b;
+}
+
+/* ── Global ─────────────────────────────────────────── */
+
+body {
+  background: var(--surface);
+}
+
+main.container {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+hgroup {
+  margin-bottom: 2rem;
+}
+
+hgroup p {
+  color: var(--text-muted);
+}
+
+/* ── Nav ────────────────────────────────────────────── */
+
+nav.app-nav {
+  background: #fff;
+  border-bottom: 1px solid var(--surface-border);
+  padding: 0.75rem 0;
+  margin-bottom: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+}
+
+nav.app-nav .brand {
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--accent);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+nav.app-nav a:not(.brand) {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+nav.app-nav a:not(.brand):hover {
+  color: var(--accent);
+}
+
+/* ── Help Dropdown ──────────────────────────────────── */
+
+.help-dropdown {
+  position: relative;
+}
+
+.help-trigger {
+  all: unset;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: color 0.15s;
+}
+
+.help-trigger:hover {
+  color: var(--accent);
+}
+
+.help-caret {
+  font-size: 0.65rem;
+}
+
+.help-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  background: #fff;
+  border: 1px solid var(--surface-border);
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+  min-width: 180px;
+  padding: 0.375rem;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+}
+
+.help-menu a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  color: #334155;
+  text-decoration: none;
+  border-radius: 0.375rem;
+  transition: background 0.1s;
+}
+
+.help-menu a:hover {
+  background: #f1f5f9;
+  color: var(--accent);
+}
+
+/* ── Cards / Articles ───────────────────────────────── */
+
+article {
+  background: #fff;
+  border: 1px solid var(--surface-border);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  padding: 1.5rem;
+}
+
+/* ── Tables ─────────────────────────────────────────── */
+
+table {
+  background: #fff;
+  border: 1px solid var(--surface-border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+thead {
+  background: #f1f5f9;
+}
+
+thead th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-weight: 600;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+tbody tr {
+  transition: background 0.1s;
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+tbody td {
+  vertical-align: middle;
+}
+
+/* ── Score Badge ────────────────────────────────────── */
+
+.score-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 2rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: white;
+  letter-spacing: -0.01em;
+}
+.score-high { background: var(--score-high); }
+.score-mid { background: var(--score-mid); }
+.score-low { background: var(--score-low); }
+
+/* ── Recommendation Pills ──────────────────────────── */
+
+.recommendation {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 1rem;
+}
+.rec-strong_yes { color: var(--score-high); background: #ecfdf5; }
+.rec-yes { color: #15803d; background: #f0fdf4; }
+.rec-maybe { color: #b45309; background: #fffbeb; }
+.rec-no { color: var(--score-low); background: #fef2f2; }
+
+/* ── Status Badge (dashboard) ──────────────────────── */
+
+.status-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 1rem;
+}
+.status-scored {
+  color: var(--score-high);
+  background: #ecfdf5;
+}
+.status-pending {
+  color: var(--text-muted);
+  background: #f1f5f9;
+}
+
+/* ── Progress Bar ───────────────────────────────────── */
+
+.progress-bar {
+  width: 100%;
+  height: 0.5rem;
+  background: #e2e8f0;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 1rem;
+  transition: width 0.3s ease;
+}
+
+/* ── Criterion Bar ──────────────────────────────────── */
+
+.criterion-bar {
+  height: 0.5rem;
+  background: #e2e8f0;
+  border-radius: 1rem;
+  overflow: hidden;
+  flex: 1;
+}
+.criterion-bar-fill {
+  height: 100%;
+  border-radius: 1rem;
+}
+
+/* ── Buttons ────────────────────────────────────────── */
+
+[role="button"],
+button[type="submit"],
+button:not(.secondary):not([type]):not(.help-trigger) {
+  background: var(--accent);
+  border-color: var(--accent);
+  border-radius: 0.5rem;
+}
+
+[role="button"]:hover,
+button[type="submit"]:hover,
+button:not(.secondary):not([type]):not(.help-trigger):hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.secondary, button.secondary, [role="button"].secondary {
+  border-radius: 0.5rem;
+}
+
+/* ── Footer ─────────────────────────────────────────── */
+
+footer.app-footer {
+  text-align: center;
+  padding: 2rem 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  border-top: 1px solid var(--surface-border);
+  margin-top: 2rem;
+}
+
+/* ── Links ──────────────────────────────────────────── */
+
+a {
+  color: var(--accent);
+}
+a:hover {
+  color: var(--accent-hover);
+}
+
+/* ── Code blocks ────────────────────────────────────── */
+
+code, pre code {
+  border-radius: 0.375rem;
+}
+
+/* ── Form elements ──────────────────────────────────── */
+
+select:focus, input:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.15);
+}
